@@ -27,7 +27,57 @@ The account is associated with an email address not belonging to our company.
 |Given|When|Then|
 |:--  |:-- |:-- |
 |A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that his last activity was less than 2 years ago.|No action required.|
+
+*Technical approach*
+
+### [Swagger link](https://icescrum.cpnv.ch/api#/user)
+
+* Get the users
+```
+curl -X GET -H "x-icescrum-token: <token>" https://icescrum.cpnv.ch/ws/user
+```
+
+* User schema
+```
+{
+  "class": "User",
+  "id": 25,
+  "accountExternal": false,
+  "dateCreated": "2020-12-04T17:54:28Z",
+  "email": "diega.haldo@cpnv.ch",                    //emailaddress
+  "enabled": false,
+  "firstName": "Diega",
+  "lastLogin": "2022-08-11T16:42:35Z",               //will be use as last activity date
+  "lastName": "Haldo (disabled)",                    //(disabled) is not mentioned for active accounts
+  "lastUpdated": "2021-08-03T08:09:50Z",
+  "teams_count": 1,
+  "uid": "8r8b0d96e019cc6f4e997070417bcdc1",
+  "username": "Diega_h",
+  "admin": false
+}
+```
+
+The API exposes this route to delete (replace) a user.
+```
+/user/{id}/replaceBy/{substitudedBy}
+```
+
+
+
+The API exposes this route to delete (replace) a user.
+```
+/user/{id}/replaceBy/{substitudedBy}
+```
+
+
+
+|Given|When|Then|
+|:--  |:-- |:-- |
 |A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that his last activity was more than 2 years ago, but less than 4 years ago.|The password is reset, and the user is informed by email.|
+
+
+|Given|When|Then|
+|:--  |:-- |:-- |
 |A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that the last activity was more than 4 years ago.|The account history is transferred to the default user and the account is deleted.
 
 
