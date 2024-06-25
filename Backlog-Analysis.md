@@ -26,8 +26,9 @@ The account is associated with an email address not belonging to our company.
 
 |Given|When|Then|
 |:--  |:-- |:-- |
-|A user is present in the system and the date of his last activity is known.|We analyze the date and detect that the last activity was less than 2 years ago.|Nothing is modified|
-
+|A user is present in the system. His account is active and the date of his last activity is known.|We analyze the date and detect that his last activity was more than 2 years ago, but less than 4 years ago.|Nothing is modified|
+|A user is present in the system. His account is active and the date of his last activity is known.|We analyze the date and detect that the last activity was more than 4 years ago.|The password is reset, and the user is informed by email.|
+|||
 
 
 Description: This user story is dedicated to 
