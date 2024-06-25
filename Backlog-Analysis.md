@@ -1,6 +1,31 @@
+## Backlog
+
+Our application will have only one account. This system account will provide administrative access to our iceScrum platform maintenance tool.
+
+Two areas are currently concerned by this maintenance requirement. Firstly, compliance with the license only authorizes use by students or teachers active within our establishment. We therefore need to detect and block any use that does not fall within this framework.
+
+* Story - Student or staff member who has left the company
+
+Initially, a file was to be delivered to us by our IT department. This file is useful for updating our students in the Active Directory. However, since the State of Vaud has taken over the management of this task, this option is no longer possible.
+
+We're going to base our decision on the duration of account inactivity.
+* after 2 years we will deactivate the account
+* 2 years of inactivity will result in the deletion of the account.
+
+* Story - Account associated with an email address not belonging to our company.
+
+Case 1 - if the address is @cpnv.ch, change it to @eduvaud.ch and inform the user of the change.
+
+Case 2 - This is an external address. The account will now only be accepted if it is present as a "stakeholder". If another profile is detected, the account will be deactivated and the user informed.
+
+
 # Users
 
 ## Story Update email address
+
+
+
+Description: This user story is dedicated to 
 
 ## Story User left the School
 
