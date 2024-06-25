@@ -1,5 +1,3 @@
-# Technological Choices
-
 ## Web Client
 
 There are many web clients available for net. Microsoft offers several versions:
