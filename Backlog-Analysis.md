@@ -7,16 +7,15 @@ Two areas are currently concerned by this maintenance requirement. Firstly, comp
 Initially, a file was to be delivered to us by our IT department. This file is useful for updating our students in the Active Directory. However, since the State of Vaud has taken over the management of this task, this option is no longer possible.
 
 We're going to base our decision on the duration of account inactivity.
-* after 2 years we will renew the password and inform the user that he has to change his password.
-* 2 years of inactivity will result in the deletion of the account. 
+* Case 1 - after 2 years we will renew the password and inform the user that he has to change his password.
+* Case 2 - 2 years of inactivity will result in the deletion of the account. 
 
 Complete deletion is impossible if the user has a history within the platform. The user's history should be transferred to a "default" account, so as not to destabilize ongoing projects.
 
 Account associated with an email address not belonging to our company.
 
-Case 1 - if the address is @cpnv.ch, change it to @eduvaud.ch and inform the user of the change.
-
-Case 2 - This is an external address. The account will now only be accepted if it is present as a "stakeholder". If another profile is detected, the account will be deactivated and the user informed.
+* Case 1 - if the address is @cpnv.ch, change it to @eduvaud.ch and inform the user of the change.
+* Case 2 - This is an external address. The account will now only be accepted if it is present as a "stakeholder". If another profile is detected, the account will be deactivated and the user informed.
 
 
 # Users
