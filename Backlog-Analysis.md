@@ -18,21 +18,21 @@ Account associated with an email address not belonging to our company.
 * Case 2 - This is an external address. The account will now only be accepted if it is present as a "stakeholder". If another profile is detected, the account will be deactivated and the user informed.
 
 
-# Users
+### Users
 
-## Story Update email address
+#### Story Update email address
 
 
 
 Description: This user story is dedicated to 
 
-## Story User left the School
+### Story User left the School
 
-## Story Remove the User
+#### Story Remove the User
 
-# Projects
+### Projects
 
-## Story Archive project
+#### Story Archive project
 
-## Story Delete project
+#### Story Delete project
 
