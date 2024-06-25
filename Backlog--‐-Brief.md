@@ -26,59 +26,60 @@ The account is associated with an email address not belonging to our company.
 
 |Given|When|Then|
 |:--  |:-- |:-- |
-|A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that his last activity was less than 2 years ago.|No action required.|
+|A user is present in the system. His account is enabled and the date of his last activity is known.|We analyze the last login date and detect that his last activity was less than 2 years ago.|No action required.|
 
-*Technical approach*
+|Given|When|Then|
+|:--  |:-- |:-- |
+|A user is present in the system. His account is enabled and the date of his last activity is known.|We analyze the last login date and detect that his last activity was more than 2 years ago, but less than 4 years ago.|The account is disabled.|
 
-### [Swagger link](https://icescrum.cpnv.ch/api#/user)
 
-* Get the users
+|Given|When|Then|
+|:--  |:-- |:-- |
+|A user is present in the system. His account is disabled and the date of his last activity is known.|We analyze the last login date and detect that the last activity was more than 4 years ago.|The account history is transferred to the default user and the account is deleted.
+
+Technical aspects
+
+* Get the user last login date
 ```
-curl -X GET -H "x-icescrum-token: <token>" https://icescrum.cpnv.ch/ws/user
+curl -X GET -H "x-icescrum-token: <token>" https://icescrum.cpnv.ch/ws/user/<id>
 ```
-
-* User schema
-```
+```json
 {
-  "class": "User",
-  "id": 25,
-  "accountExternal": false,
-  "dateCreated": "2020-12-04T17:54:28Z",
-  "email": "diega.haldo@cpnv.ch",                    //emailaddress
-  "enabled": false,
-  "firstName": "Diega",
-  "lastLogin": "2022-08-11T16:42:35Z",               //will be use as last activity date
-  "lastName": "Haldo (disabled)",                    //(disabled) is not mentioned for active accounts
-  "lastUpdated": "2021-08-03T08:09:50Z",
-  "teams_count": 1,
-  "uid": "8r8b0d96e019cc6f4e997070417bcdc1",
-  "username": "Diega_h",
-  "admin": false
+  [...]
+  "lastLogin": "2022-08-11T16:42:35Z",               //will be used as last activity date
+  [...]
 }
 ```
 
-The API exposes this route to delete (replace) a user.
+* Disable an account
 ```
-/user/{id}/replaceBy/{substitudedBy}
-```
-
-
-
-The API exposes this route to delete (replace) a user.
-```
-/user/{id}/replaceBy/{substitudedBy}
+curl -X PUT -H "x-icescrum-token: <token>" https://icescrum.cpnv.ch/ws/user/<id>/disable
+```json
+{
+      "enabled":false                               //will be used as account state
+}
 ```
 
+* Get email and user name
+```
+curl -X GET -H "x-icescrum-token: <token>" https://icescrum.cpnv.ch/ws/user/<id>
+```
+```json
+{
+  [...]
+  "email": "simon.henry@cpnv.ch",
+  "username": "Simon Henry",
+  [...]
+}
+```
 
+* Update email and user name
+```
+ curl -X PUT \
+      -H "x-icescrum-token: 07d83412f1c84051836de7d7d84cff61" "Content-Type: application/json" \
+      -d '{"user.username":"simon.henry@eduvaud.ch", "user.email":"simon.henry@eduvaud.ch"}' https://icescrum.cpnv.ch/ws/user/78 \
+      | jq
 
-|Given|When|Then|
-|:--  |:-- |:-- |
-|A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that his last activity was more than 2 years ago, but less than 4 years ago.|The password is reset, and the user is informed by email.|
-
-
-|Given|When|Then|
-|:--  |:-- |:-- |
-|A user is present in the system. His account is active and the date of his last activity is known.|We analyze the last login date and detect that the last activity was more than 4 years ago.|The account history is transferred to the default user and the account is deleted.
 
 
 Description: This user story is dedicated to 
