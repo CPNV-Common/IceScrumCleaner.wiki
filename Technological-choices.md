@@ -1,3 +1,4 @@
+---
 ## Web Client
 
 There are many web clients available for net. Microsoft offers several versions:
@@ -10,6 +11,7 @@ There are many web clients available for net. Microsoft offers several versions:
 * [Dotnet Web Client](https://learn.microsoft.com/en-us/dotnet/api/system.net.webclient?view=net-8.0)
 * [Dotnet Http Client](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient?view=net-8.0)
 
+---
 ## Settings file
 
 Outsourcing application parameters requires careful consideration. There's the dotnet standard, but I also have to take into account the need to adapt to the constraints of the github CI/CD/CD that will be used in this project.
@@ -27,3 +29,7 @@ I'm wondering about this for CI/CD/CD, but also for Docker, which will be the ex
 * [How to add reference](https://stackoverflow.com/questions/4431034/configurationmanager-not-found)
 * [Nuget and System.Configuration](https://www.nuget.org/packages/System.Configuration.ConfigurationManager/)
 * [How to read application settings](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/read-app-settings)
+
+---
+## Serialization
+
